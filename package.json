@@ -1,9 +1,25 @@
 {
   "name": "@nestjs-toolkit/graphql-mercurius",
-  "version": "2.0.3",
+  "version": "2.1.0",
   "description": "NestJS Toolkit - GraphQL Mercurius",
   "author": "Valmir Barbosa",
   "license": "MIT",
+  "type": "commonjs",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./resolvers": {
+      "types": "./resolvers/index.d.ts",
+      "default": "./resolvers/index.js"
+    },
+    "./*": {
+      "types": "./*.d.ts",
+      "default": "./*.js"
+    },
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "rimraf -rf dist && tsc -p tsconfig.build.json && yarn copy",
     "copy": "cp package.json README.md LICENSE dist && mkdir -p dist/schemas && cp lib/**/*.graphql dist/schemas",
@@ -19,7 +35,7 @@
   },
   "peerDependencies": {
     "@nestjs-toolkit/base": "^2.0.1",
-    "@nestjs/common": "^8.0.0 || ^9.0.0 || ^10.0.0"
+    "@nestjs/graphql": "*"
   },
   "devDependencies": {
     "@nestjs-toolkit/base": "^2.0.4",
